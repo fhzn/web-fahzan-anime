@@ -1,0 +1,428 @@
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  
+  background-image: url('gedung.jpeg');
+ 
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+  position: relative;
+  color: #2c3e50;
+  overflow-x: hidden;
+  animation: bgFadeIn 2s ease forwards;
+}
+
+/* Overlay gelap di background */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: -1;
+  animation: overlayFadeIn 2s ease forwards;
+}
+
+/* Animasi background dan overlay */
+@keyframes bgFadeIn {
+  from { filter: brightness(0.6); }
+  to { filter: brightness(1); }
+}
+
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Container umum */
+.container {
+  background: rgba(255, 255, 255, 0.97);
+  max-width: 720px;
+  width: 100%;
+  border-radius: 16px;
+  padding: 40px 50px;
+  position: relative;
+  animation: containerSlideUp 1s ease forwards;
+  box-sizing: border-box;
+}
+
+/* Animasi slide up container */
+@keyframes containerSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Logo */
+.logo {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 70px;
+  height: 70px;
+  background-image: url('wmremove-transformed.png');
+  background-size: cover;
+  background-position: center;
+  border-radius: 50%;
+  border: 3px solid #afa04c;
+  color: white;
+  font-weight: 900;
+  font-size: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+  transition: transform 0.3s ease;
+  cursor: default;
+}
+
+.logo:hover {
+  transform: scale(1.1);
+}
+
+/* Judul utama */
+.title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 10px;
+  color: #2c3e50;
+  word-break: break-word;
+  letter-spacing: 1.2px;
+  text-shadow: 0 0 5px rgba(0,0,0,0.05);
+  animation: titleFadeIn 1.5s ease forwards;
+}
+
+@keyframes titleFadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Highlight warna */
+.highlight {
+  color: #27ae60;
+}
+
+/* Subtitle */
+.subtitle {
+  font-style: italic;
+  font-size: 1.2rem;
+  color: #555;
+  text-align: center;
+  margin-bottom: 30px;
+  user-select: none;
+  animation: subtitleFadeIn 1.8s ease forwards;
+}
+
+@keyframes subtitleFadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Form label */
+.form label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #34495e;
+  background-color: transparent;
+  user-select: none;
+  font-size: 1.05rem;
+  transition: color 0.3s ease;
+}
+
+.form label:hover {
+  color: #27ae60;
+}
+
+/* Input dan select */
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 14px 18px;
+  font-size: 1.1rem;
+  border-radius: 10px;
+  border: 2px solid #bdc3c7;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  outline: none;
+  box-shadow: none;
+  font-weight: 500;
+  color: #2c3e50;
+}
+
+input[type="text"]::placeholder,
+input[type="number"]::placeholder {
+  color: #999;
+  font-weight: 400;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+  border-color: #27ae60;
+  box-shadow: 0 0 12px rgba(39, 174, 96, 0.6);
+}
+
+/* Custom panah dropdown */
+select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D'10'%20height%3D'6'%20viewBox%3D'0%200%2010%206'%20xmlns%3D'http%3A//www.w3.org/2000/svg'%3E%3Cpath%20d%3D'M0%200l5%206%205-6z'%20fill%3D'%2327ae60'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 10px 6px;
+  padding-right: 40px;
+}
+
+/* Tombol submit */
+.btn-submit {
+  margin-top: 30px;
+  width: 100%;
+  padding: 16px 0;
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: white;
+  background: linear-gradient(45deg, #27ae60, #2ecc71);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.4s ease, transform 0.3s ease;
+  user-select: none;
+  animation: btnFadeIn 2s ease forwards;
+}
+
+.btn-submit:hover {
+  background: linear-gradient(45deg, #2ecc71, #27ae60);
+  transform: scale(1.05);
+}
+
+@keyframes btnFadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Judul tabel */
+.table-title {
+  margin-top: 50px;
+  font-size: 2rem;
+  font-weight: 800;
+  text-align: center;
+  color: #2c3e50;
+  text-shadow: 0 0 5px rgba(0,0,0,0.05);
+  letter-spacing: 1px;
+  user-select: none;
+  animation: tableTitleFadeIn 2.2s ease forwards;
+}
+
+@keyframes tableTitleFadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tabel */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-size: 1rem;
+  border-radius: 14px;
+  overflow: hidden;
+  table-layout: fixed;
+  word-wrap: break-word;
+  border: 2px solid #27ae60;
+}
+
+th, td {
+  padding: 14px 12px;
+  border: 1px solid #27ae60;
+  text-align: center;
+  transition: background-color 0.3s ease;
+  word-wrap: break-word;
+}
+
+th {
+  background-color: #27ae60;
+  color: white;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  user-select: none;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #eafaf1;
+}
+
+tbody tr:hover {
+  background-color: #c8f0d9;
+  cursor: default;
+}
+
+/* Halaman utama - opsi pilih jabatan */
+.jabatan-options {
+  margin-bottom: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  justify-content: center;
+  animation: optionsFadeIn 1.5s ease forwards;
+}
+
+.jabatan-options label {
+  cursor: pointer;
+  font-weight: 700;
+  color: #34495e;
+  background: #ecf0f1;
+  padding: 12px 25px;
+  border-radius: 30px;
+  user-select: none;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  border: 2px solid transparent;
+}
+
+.jabatan-options input[type="radio"] {
+  display: none;
+}
+
+.jabatan-options input[type="radio"]:checked + .jabatan-label {
+  background-color: #27ae60;
+  color: white;
+  border-color: #1e8449;
+  transform: scale(1.1);
+  box-shadow: 0 0 10px rgba(39, 174, 96, 0.6);
+}
+
+.jabatan-label {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  user-select: none;
+}
+
+@keyframes optionsFadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsif untuk tablet dan hp */
+@media (max-width: 768px) {
+  .container {
+    padding: 30px 25px;
+    max-width: 100%;
+    margin: 0 10px;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+    margin-bottom: 20px;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  select {
+    font-size: 1rem;
+    padding: 12px 14px;
+  }
+
+  .btn-submit {
+    font-size: 1.1rem;
+    padding: 14px 0;
+  }
+
+  table {
+    font-size: 0.9rem;
+  }
+
+  th, td {
+    padding: 10px 8px;
+  }
+
+  .jabatan-options {
+    gap: 14px;
+  }
+
+  .jabatan-options label {
+    font-size: 1rem;
+    padding: 10px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 20px 10px;
+  }
+
+  .container {
+    padding: 25px 20px;
+    border-radius: 12px;
+  }
+
+  .logo {
+    width: 55px;
+    height: 55px;
+    font-size: 32px;
+    top: 15px;
+    right: 15px;
+  }
+
+  .title {
+    font-size: 1.6rem;
+  }
+
+  .subtitle {
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  select {
+    font-size: 0.9rem;
+    padding: 10px 12px;
+  }
+
+  .btn-submit {
+    font-size: 1rem;
+    padding: 12px 0;
+  }
+
+  table {
+    font-size: 0.85rem;
+  }
+
+  th, td {
+    padding: 10px 5px;
+  }
+
+  .jabatan-options {
+    gap: 12px;
+    flex-direction: column;
+  }
+}
